@@ -1,6 +1,6 @@
 # k-http-h3
 
-K0436 · 第三版传输 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0436 · 第三版传输 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 9114 HTTP/3 请求流帧状态机：QUIC 变长整数解码、客户端双向流 ID (id%4==0)、HEADERS 先于 DATA 与禁用 H2 帧校验。
 
@@ -11,7 +11,7 @@ RFC 9114 HTTP/3 请求流帧状态机：QUIC 变长整数解码、客户端双�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import http_h3;`：
 
 ```sh
-k add kense-labs/k-http-h3 --version "^0.1.0"
+k add kense-labs/k-http-h3 --version "^0.1.1"
 k lock
 k audit
 ```
