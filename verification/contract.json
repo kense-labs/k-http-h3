@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 9114 HTTP/3 请求流帧状态机：QUIC 变长整数解码、客户端双向流 ID (id%4==0)、HEADERS 先于 DATA 与禁用 H2 帧校验。",
+  "domain": "合法与非法流 ID、HEADERS/DATA/SETTINGS/禁用 H2 帧类型、截断载荷及 GOAWAY 截止边界。",
+  "mutant": [
+    "stream_id < 0 || (stream_id % 4) != 0",
+    "stream_id < 0 || (stream_id % 2) != 0"
+  ]
+}
