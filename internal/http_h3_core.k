@@ -1,4 +1,4 @@
-namespace core;
+namespace http_h3_core;
 import std;
 
 // QUIC RFC 9000 variable-length integer decode (1/2/4/8 bytes).

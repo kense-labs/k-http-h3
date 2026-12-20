@@ -1,6 +1,6 @@
 namespace http_h3;
 import std;
-import .internal.core;
+import .internal.http_h3_core;
 
 struct H3Conn {
     goaway_id:      i64  = -1,
@@ -41,13 +41,13 @@ fn request_stream(conn: H3Conn&, stream_id: i64, frame: const u8[:]) -> H3Result
     var pos:   i64 = 0;
     var ftype: i64 = 0;
     var flen:  i64 = 0;
-    if !core::decode_varint(frame, pos, ftype) || !core::decode_varint(frame, pos, flen) {
+    if !http_h3_core::decode_varint(frame, pos, ftype) || !http_h3_core::decode_varint(frame, pos, flen) {
         return H3Result { ok: false, rc: 3, stream_id: stream_id, .. };
     }
     if flen < 0 || pos + flen != frame.len {
         return H3Result { ok: false, rc: 3, stream_id: stream_id, .. };
     }
-    if core::is_forbidden_h2_frame(ftype) {
+    if http_h3_core::is_forbidden_h2_frame(ftype) {
         return H3Result { ok: false, rc: 4, frame_type: ftype, stream_id: stream_id, .. };
     }
     if ftype == 0 {
