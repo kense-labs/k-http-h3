@@ -23,5 +23,23 @@ fn main() {
     // 03: isolated replay on stream 4
     let r3 = http_h3::request_stream(c2, 4, "\x01\x00");
     assert(r3.ok && c2.last_stream_id == 4);
+    // diagnostic coverage
+    assert(http_h3::h3_diagnostic(0) == "ok");
+    assert(http_h3::h3_diagnostic(1) == "invalid_client_bidi_stream_id");
+    assert(http_h3::h3_diagnostic(2) == "stream_rejected_by_goaway");
+    assert(http_h3::h3_diagnostic(3) == "malformed_or_truncated_h3_frame");
+    assert(http_h3::h3_diagnostic(4) == "forbidden_h2_frame_type");
+    assert(http_h3::h3_diagnostic(5) == "unexpected_data_before_headers");
+    assert(http_h3::h3_diagnostic(99) == "unknown_h3_error");
+    assert(http_h3::h3_diagnostic(-1) == "unknown_h3_error");
+    // edge coverage
+    let e5 = http_h3::request_stream(c2, 0, "");
+    assert(!e5.ok && e5.rc == 3);
+    let e6 = http_h3::request_stream(c2, 0, "\x01\x05ab");
+    assert(!e6.ok && e6.rc == 3);
+    let e7 = http_h3::request_stream(c2, 0, "\x04\x00");
+    assert(!e7.ok && e7.rc == 4);
+    let r_v2 = http_h3::request_stream(c2, 4, "\x40\x01\x00");
+    assert(r_v2.ok && r_v2.frame_type == 1 && r_v2.payload_len == 0);
     print("E2E OK");
 }
