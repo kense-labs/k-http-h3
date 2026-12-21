@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `92df6400220f0d1b48ec748e7706841ac1dffec2`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `ac91b7477be796538b39c24b7723a9612a816400`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 9114 HTTP/3 请求流帧状态机：QUIC 变长整数解码、客户端双向流 ID (id%4==0)、HEADERS 先于 DATA 与禁用 H2 帧校验。
 - [独立判据及枚举](model.k) 生成 40 个观察值，期望为真的有 2 个，为假的有 38 个。
 - 输入边界为合法与非法流 ID、HEADERS/DATA/SETTINGS/禁用 H2 帧类型、截断载荷及 GOAWAY 截止边界。
