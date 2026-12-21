@@ -2,7 +2,7 @@ namespace http_h3_core;
 import std;
 
 // QUIC RFC 9000 variable-length integer decode (1/2/4/8 bytes).
-fn decode_varint(buf: const u8[:], pos: i64&, val: i64&) -> bool {
+inline fn decode_varint(buf: const u8[:], pos: i64&, val: i64&) -> bool {
     if pos >= buf.len { return false; }
     let first = buf[pos] as i64;
     let tag = first >> 6;
@@ -17,6 +17,6 @@ fn decode_varint(buf: const u8[:], pos: i64&, val: i64&) -> bool {
     return true;
 }
 
-fn is_forbidden_h2_frame(ftype: i64) -> bool {
+inline fn is_forbidden_h2_frame(ftype: i64) -> bool {
     return ftype == 2 || ftype == 6 || ftype == 8 || ftype == 9;
 }

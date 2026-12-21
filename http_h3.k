@@ -17,11 +17,11 @@ struct H3Result {
     stream_id:   i64  = 0,
 }
 
-fn new_conn(goaway_id: i64) -> H3Conn {
+inline fn new_conn(goaway_id: i64) -> H3Conn {
     return H3Conn { goaway_id: goaway_id, .. };
 }
 
-fn h3_diagnostic(rc: i64) -> const u8[:] {
+inline fn h3_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_client_bidi_stream_id"; }
     if rc == 2 { return "stream_rejected_by_goaway"; }
@@ -31,7 +31,7 @@ fn h3_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_h3_error";
 }
 
-fn request_stream(conn: H3Conn&, stream_id: i64, frame: const u8[:]) -> H3Result {
+inline fn request_stream(conn: H3Conn&, stream_id: i64, frame: const u8[:]) -> H3Result {
     if stream_id < 0 || (stream_id % 4) != 0 {
         return H3Result { ok: false, rc: 1, stream_id: stream_id, .. };
     }
